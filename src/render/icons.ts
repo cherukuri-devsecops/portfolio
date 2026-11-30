@@ -19,6 +19,16 @@ const ICONS = {
 
 export type IconName = keyof typeof ICONS;
 
+const stripHtmlComments = (input: string): string => {
+  let previous: string;
+  let current = input;
+  do {
+    previous = current;
+    current = current.replace(/<!--[\s\S]*?-->/g, '');
+  } while (current !== previous);
+  return current;
+};
+
 /** A decorative icon; screen readers skip it. */
 export const icon = (name: IconName): Html =>
-  new Html(ICONS[name].replace(/<!--[\s\S]*?-->/, '').replace('<svg', '<svg aria-hidden="true" focusable="false"').trim());
+  new Html(stripHtmlComments(ICONS[name]).replace('<svg', '<svg aria-hidden="true" focusable="false"').trim());
