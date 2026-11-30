@@ -1,6 +1,6 @@
 // One function for each section of the page.
 import type { Job, Resume, Skill } from '../content/types.ts';
-import { html, type Html } from './html.ts';
+import { html, Html } from './html.ts';
 
 const SECTIONS = ['About', 'Expertise', 'Experience', 'Projects', 'Skills', 'Certifications', 'Contact'];
 
@@ -12,27 +12,48 @@ const section = (id: string, heading: string, body: Html): Html => html`<section
 ${body}
 </section>`;
 
-export const nav = (): Html => html`<nav aria-label="Page sections">
-<div class="wrap">
+const initials = (name: string): string => name.split(/\s+/).map((word) => word[0]).join('');
+
+// A circle, half filled: the usual sign for switching between light and dark.
+const THEME_ICON = new Html(
+  '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>',
+);
+
+export const nav = (name: string): Html => html`<nav aria-label="Page sections">
+<div class="bar">
+<a class="brand" href="#top" aria-label="Back to top">${initials(name)}</a>
 <div class="links">
-${SECTIONS.map((name) => html`<a href="#${name.toLowerCase()}">${name}</a>`)}
+${SECTIONS.map((label) => html`<a href="#${label.toLowerCase()}">${label}</a>`)}
 </div>
-<button type="button" id="theme" aria-label="Switch light or dark theme">Theme</button>
+<button type="button" id="theme" aria-label="Switch light or dark theme" title="Switch theme">${THEME_ICON}</button>
 </div>
 </nav>`;
 
-export const header = ({ name, role, location, intro }: Resume['profile']): Html => html`<header>
+export const header = ({ name, role, location, intro }: Resume['profile']): Html => {
+  // The first part of the role is the job title; the rest are shown as tags.
+  const [title, ...tags] = role.split('|').map((part) => part.trim());
+  return html`<header id="top">
 <div class="wrap">
-<h1>${name}</h1>
-<p class="role">${role}</p>
+<div class="hero">
 <p class="place">${location}</p>
+<h1>${name}</h1>
+<p class="role">${title}</p>
+<ul class="tags">${tags.map((tag) => html`<li>${tag}</li>`)}</ul>
 <p class="intro">${intro}</p>
+<div class="actions">
+<a class="button primary" href="#experience">View experience</a>
+<a class="button" href="#contact">Get in touch</a>
+</div>
+</div>
 <div class="sphere-box" id="sphere-box" hidden>
 <div class="sphere" id="sphere" aria-hidden="true"></div>
 <p>Drag to rotate · click a skill to see where it was used</p>
 </div>
 </div>
 </header>`;
+};
 
 export const about = ({ about: paragraphs, stats }: Resume): Html =>
   section('about', 'About', html`<div class="card">

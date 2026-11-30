@@ -1,4 +1,5 @@
 import { initCopyEmail } from './copy-email';
+import { initNav } from './nav';
 import { initSearch } from './search';
 import { initTheme } from './theme';
 import { initTilt } from './tilt';
@@ -6,6 +7,7 @@ import { initTilt } from './tilt';
 // The sphere copies the skill buttons, so the search must start first.
 initSearch();
 initTheme();
+initNav();
 initCopyEmail();
 initTilt();
 

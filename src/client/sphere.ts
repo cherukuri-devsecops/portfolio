@@ -54,7 +54,7 @@ function network(points: Vector3[]): BufferGeometry {
 function dots(points: Vector3[], size: number, opacity: number): Points {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(points.flatMap((p) => p.toArray()), 3));
-  const material = new PointsMaterial({ color: 0x93c5fd, size, transparent: true, opacity, depthWrite: false });
+  const material = new PointsMaterial({ color: 0x67e8f9, size, transparent: true, opacity, depthWrite: false });
   return new Points(geometry, material);
 }
 
@@ -65,8 +65,8 @@ function createGlobe(skills: Vector3[]): Group {
   const globe = new Group();
   const core = new WireframeGeometry(new IcosahedronGeometry(0.62, 2));
   globe.add(
-    new LineSegments(core, line(0x3b82f6, 0.28)),
-    new LineSegments(network(skills), line(0x93c5fd, 0.22)),
+    new LineSegments(core, line(0x6366f1, 0.34)),
+    new LineSegments(network(skills), line(0x67e8f9, 0.2)),
     dots(skills, 5, 0.9),
     dots(spiral(220).map((p) => p.multiplyScalar(0.82)), 2, 0.55),
   );

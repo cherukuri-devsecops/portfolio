@@ -16,6 +16,7 @@ export type Skill = string | { name: string; search: string };
 
 export interface Resume {
   meta: { title: string; description: string };
+  /** In "role", separate parts with "|". The first is the title; the rest become tags. */
   profile: { name: string; role: string; location: string; intro: string };
   about: string[];
   stats: { value: string; label: string }[];
