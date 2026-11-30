@@ -50,7 +50,7 @@ export const resume: Resume = {
     {
       title: 'Sr. Cloud/DevSecOps Engineer',
       organisation: 'CloudScape LLC · Client: Accenture Federal Services (AFS/CMS)',
-      period: 'Jun 2021 – Nov 2026 · Winchester, VA',
+      period: 'Jun 2021 – Present · Winchester, VA',
       open: true,
       duties: [
         {
@@ -288,35 +288,35 @@ export const resume: Resume = {
     {
       category: 'Migration', icon: 'pull',
       title: 'GitHub Cloud Migration',
-      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      context: 'AFS/CMS · Jun 2021 – Present',
       summary: 'Moved repositories and workflows from GitHub Enterprise to GitHub Cloud, including access mapping and webhook and pipeline changes, with minimal disruption.',
       tags: ['GitHub', 'CI/CD'],
     },
     {
       category: 'Automation', icon: 'refresh',
       title: 'Patch Automation',
-      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      context: 'AFS/CMS · Jun 2021 – Present',
       summary: 'Replaced manual patching with a Repo Sync solution on AWS, plus Ansible playbooks for configuration and patching.',
       tags: ['EventBridge', 'Step Functions', 'DataSync', 'Ansible'],
     },
     {
       category: 'Migration', icon: 'servers',
       title: 'RHEL 7 → 8 → 9 Migration',
-      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      context: 'AFS/CMS · Jun 2021 – Present',
       summary: 'Led the RHEL 7 to 8.10 to 9 migrations in validated, reversible phases.',
       tags: ['RHEL'],
     },
     {
       category: 'Automation', icon: 'cost',
       title: 'AWS Cost Automation',
-      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      context: 'AFS/CMS · Jun 2021 – Present',
       summary: 'Built Lambda functions that clean up unused EBS volumes, snapshots and AMIs, cutting AWS costs by 30%.',
       tags: ['Python', 'Lambda'],
     },
     {
       category: 'CI/CD', icon: 'pipeline',
       title: 'Standardized Build Pipeline',
-      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      context: 'AFS/CMS · Jun 2021 – Present',
       summary: 'Moved applications onto a single build pipeline with quality and policy gates that block non-compliant code.',
       tags: ['CloudBees CI', 'Groovy', 'SonarQube', 'Fortify'],
     },
