@@ -429,23 +429,6 @@ section { position: relative; padding: 96px 0; }
 section.band { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 .section-head { margin-bottom: 40px; }
 .section-head.centred { text-align: center; }
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 16px;
-  padding: 5px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gradient); }
 h2 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.08; }
 h3 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; }
 .card {
@@ -930,7 +913,7 @@ header::before { animation: drift 16s ease-in-out infinite alternate; }
   header .tags li { display: inline; padding: 0; border: 0; background: none; color: #222; font-size: 9.5pt; }
   header .tags li + li::before { content: " | "; }
   header .photo, #projects, #contact, .sphere-box, .actions, .terminal, .watermark, .shortcut, header::before, header::after,
-  header .place::before, nav, .toolbar, .status, .hint, footer, .eyebrow, .icon, .job summary svg,
+  header .place::before, nav, .toolbar, .status, .hint, footer, .icon, .job summary svg,
   .job summary::after, .job::before, .timeline::before { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   main.wrap { padding-bottom: 0; }

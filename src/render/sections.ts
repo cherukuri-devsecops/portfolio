@@ -12,17 +12,15 @@ const tile = (name: IconName): Html => html`<span class="icon">${icon(name)}</sp
 
 interface Heading {
   id: string;
-  eyebrow: string;
   title: string;
   centred?: boolean;
   /** Shade the whole width, to separate the section from its neighbours. */
   band?: boolean;
 }
 
-const section = ({ id, eyebrow, title, centred, band }: Heading, body: Html): Html =>
+const section = ({ id, title, centred, band }: Heading, body: Html): Html =>
   html`<section id="${id}"${band ? html` class="band"` : ''}>
 <div class="section-head${centred ? ' centred' : ''}">
-<p class="eyebrow">${eyebrow}</p>
 <h2>${title}</h2>
 </div>
 ${body}
@@ -82,7 +80,7 @@ ${photo ? html`<img class="photo" src="/${photo}" alt="Portrait of ${name}" widt
 };
 
 export const about = ({ about: paragraphs, stats, contact: { linkedIn } }: Resume): Html =>
-  section({ id: 'about', eyebrow: '01 — Profile', title: 'About me.' }, html`<div class="about">
+  section({ id: 'about', title: 'About me.' }, html`<div class="about">
 <div class="card story">
 ${paragraphs.map((text) => html`<p>${text}</p>`)}
 <div class="actions">
@@ -96,7 +94,7 @@ ${stats.map((s) => html`<div class="card">${tile(s.icon)}<strong>${s.value}</str
 </div>`);
 
 export const expertise = (items: Resume['expertise']): Html =>
-  section({ id: 'expertise', eyebrow: '02 — Stack & craft', title: 'Expertise.', band: true }, html`<div class="expertise">
+  section({ id: 'expertise', title: 'Expertise.', band: true }, html`<div class="expertise">
 ${items.map((item) => html`<div class="card">
 ${tile(item.icon)}
 <h3>${item.title}</h3>
@@ -126,7 +124,7 @@ ${chips(j.environment, ' env')}
 };
 
 export const experience = (jobs: Job[]): Html =>
-  section({ id: 'experience', eyebrow: '03 — Journey', title: 'Work experience.', centred: true }, html`<div class="journey">
+  section({ id: 'experience', title: 'Work experience.', centred: true }, html`<div class="journey">
 <div class="toolbar" id="toolbar" hidden>
 <input type="search" id="search" placeholder="Search experience, e.g. Terraform" aria-label="Search experience">
 <button type="button" id="toggle-all">Expand all</button>
@@ -142,7 +140,7 @@ export const projects = (items: Resume['projects']): Html => {
   const filter = (value: string, label: string, count: number): Html =>
     html`<button type="button" data-category="${value}" aria-pressed="${String(!value)}">${label} <small>${String(count)}</small></button>`;
 
-  return section({ id: 'projects', eyebrow: '04 — Selected work', title: 'Projects.', centred: true, band: true }, html`<div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
+  return section({ id: 'projects', title: 'Projects.', centred: true, band: true }, html`<div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
 ${filter('', 'All projects', items.length)}
 ${categories.map((c) => filter(c, c, items.filter((p) => p.category === c).length))}
 </div>
@@ -161,7 +159,7 @@ const skill = (s: Skill): Html =>
   typeof s === 'string' ? html`<li>${s}</li>` : html`<li data-q="${s.search}">${s.name}</li>`;
 
 export const skills = (groups: Resume['skills']): Html =>
-  section({ id: 'skills', eyebrow: '05 — Toolbox', title: 'Technical skills.' }, html`<p class="hint" id="skill-hint" hidden>Select an outlined skill to see where it was used.</p>
+  section({ id: 'skills', title: 'Technical skills.' }, html`<p class="hint" id="skill-hint" hidden>Select an outlined skill to see where it was used.</p>
 <div class="skills">
 ${groups.map((g) => html`<div class="card${g.wide ? ' wide' : ''}">
 <div class="card-title">${tile(g.icon)}<h3>${g.title}</h3></div>
@@ -170,7 +168,7 @@ ${groups.map((g) => html`<div class="card${g.wide ? ' wide' : ''}">
 </div>`);
 
 export const certifications = (items: Resume['certifications']): Html =>
-  section({ id: 'certifications', eyebrow: '06 — Credentials', title: 'Certifications.', centred: true, band: true }, html`<div class="certs">
+  section({ id: 'certifications', title: 'Certifications.', centred: true, band: true }, html`<div class="certs">
 ${items.map((c) => html`<div class="card">
 ${tile('award')}
 <h3>${c.title}</h3>
@@ -179,7 +177,7 @@ ${tile('award')}
 </div>`);
 
 export const education = (items: Resume['education']): Html =>
-  section({ id: 'education', eyebrow: '07 — Studies', title: 'Education.', centred: true }, html`<div class="edu">
+  section({ id: 'education', title: 'Education.', centred: true }, html`<div class="edu">
 ${items.map((e) => html`<div class="card">
 ${tile('education')}
 <h3>${e.degree}</h3>
@@ -189,7 +187,7 @@ ${tile('education')}
 
 export const contact = ({ heading, blurb, email, linkedIn }: Resume['contact']): Html => {
   const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
-  return section({ id: 'contact', eyebrow: '08 — Contact', title: 'Get in touch.', band: true }, html`<div class="card contact">
+  return section({ id: 'contact', title: 'Get in touch.', band: true }, html`<div class="card contact">
 <div>
 <h3>${heading}</h3>
 <p>${blurb}</p>
