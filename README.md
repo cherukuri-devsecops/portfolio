@@ -33,3 +33,18 @@ check reports missing or misspelled fields.
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it.
 In the repository settings, **Pages → Source** must be **GitHub Actions**.
+
+## Security checks
+
+| Check | Tool | When | If it finds a problem |
+|---|---|---|---|
+| Code analysis | CodeQL (repository settings) | Pushes and pull requests | Alert in the Security tab |
+| Secrets in git history | Gitleaks | Pull requests, pushes, weekly | Blocks deployment |
+| Vulnerable packages | `npm audit` | Pull requests, pushes, weekly | Blocks deployment on high or critical |
+| New dependencies | Dependency review | Pull requests | Fails the check on high or critical |
+| Workflow weaknesses | zizmor | Pull requests, pushes, weekly | Blocks deployment |
+| Published website | OWASP ZAP baseline | After deployment | Report attached to the run |
+| Updates | Dependabot | Weekly | Pull request |
+
+Actions are pinned to commit hashes; Dependabot keeps them current.
+
