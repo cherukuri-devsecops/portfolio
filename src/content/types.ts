@@ -1,3 +1,5 @@
+import type { IconName } from '../render/icons.ts';
+
 export interface Job {
   title: string;
   organisation: string;
@@ -17,14 +19,20 @@ export type Skill = string | { name: string; search: string };
 export interface Resume {
   meta: { title: string; description: string };
   /** In "role", separate parts with "|". The first is the title; the rest become tags. */
-  profile: { name: string; role: string; location: string; intro: string };
+  /**
+   * "watermark" is the large faint word behind the top section.
+   * "photo" names a square image in public/; leave it out to show no photo.
+   */
+  profile: { name: string; role: string; location: string; intro: string; watermark: string; photo?: string };
   about: string[];
-  stats: { value: string; label: string }[];
-  expertise: { title: string; summary: string }[];
+  stats: { value: string; label: string; icon: IconName }[];
+  /** Separate the tools in "summary" with commas; each one is shown as a tag. */
+  expertise: { title: string; summary: string; icon: IconName }[];
   jobs: Job[];
-  projects: { title: string; context: string; summary: string; tags: string[] }[];
+  /** Projects with the same "category" share a filter button. */
+  projects: { title: string; context: string; summary: string; tags: string[]; category: string; icon: IconName }[];
   /** A "wide" group spans the whole row. */
-  skills: { title: string; wide?: boolean; items: Skill[] }[];
+  skills: { title: string; wide?: boolean; icon: IconName; items: Skill[] }[];
   certifications: { title: string; detail: string }[];
   education: { degree: string; school: string; dates: string }[];
   contact: { heading: string; blurb: string; email: string; linkedIn: string };

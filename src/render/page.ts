@@ -11,7 +11,7 @@ export function renderHead({ meta }: Resume): string {
 }
 
 export function renderBody(resume: Resume): string {
-  return html`${sections.nav(resume.profile.name)}
+  return html`${sections.nav(resume.profile)}
 ${sections.header(resume.profile)}
 <main class="wrap">
 ${sections.about(resume)}
@@ -25,5 +25,6 @@ ${sections.contact(resume.contact)}
 </main>
 <footer>
 <div class="wrap">${resume.footer}</div>
-</footer>`.value;
+</footer>
+${sections.contactShortcut()}`.value;
 }

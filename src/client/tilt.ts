@@ -5,7 +5,7 @@ export function initTilt(): void {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  for (const card of all('.stats .card, .expertise .card, .projects .card, .skills .card, .edu .card')) {
+  for (const card of all('.stats .card, .expertise .card, .projects .card, .skills .card, .edu .card, .certs .card')) {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;

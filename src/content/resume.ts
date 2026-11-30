@@ -7,6 +7,8 @@ export const resume: Resume = {
     description: 'Senior DevSecOps Engineer: enterprise platform engineering, CI/CD automation, AWS and Terraform.',
   },
   profile: {
+    watermark: 'DevSecOps',
+    photo: 'profile.jpg',
     name: 'Sri Ram Cherukuri',
     role: 'Senior DevSecOps Engineer | Enterprise Platform Engineering | CloudBees CI | Jenkins | Sonatype Nexus & IQ | Fortify | SonarQube | AWS | Terraform',
     location: 'Winchester, VA',
@@ -17,26 +19,29 @@ export const resume: Resume = {
     'Hands-on experience with AWS account-to-account and on-premises-to-AWS migrations, infrastructure automation using Terraform and Ansible, blue-green deployments and auto scaling.',
   ],
   stats: [
-    { value: '9+', label: 'years in cloud, DevOps and Linux' },
-    { value: '30%', label: 'AWS cost reduction through Lambda cleanup automation' },
-    { value: '10', label: 'applications migrated between AWS accounts' },
-    { value: '7→9', label: 'Red Hat migrations led, from RHEL 7 to 8 to 9' },
+    { icon: 'briefcase', value: '9+', label: 'years in cloud, DevOps and Linux' },
+    { icon: 'cost', value: '30%', label: 'AWS cost reduction through Lambda cleanup automation' },
+    { icon: 'transfer', value: '10', label: 'applications migrated between AWS accounts' },
+    { icon: 'server', value: '7→9', label: 'Red Hat migrations led, from RHEL 7 to 8 to 9' },
   ],
   expertise: [
     {
+      icon: 'shield',
       title: 'DevSecOps',
       summary: 'CloudBees Core CI, Jenkins, Fortify, SonarQube, Nexus IQ, Nessus, OWASP ZAP',
     },
-    { title: 'Artifact Management', summary: 'Sonatype Nexus Repository' },
-    { title: 'Monitoring & Observability', summary: 'New Relic, Splunk' },
-    { title: 'Cloud & Infrastructure', summary: 'AWS, Terraform, Ansible, AWS Migrations' },
+    { icon: 'package', title: 'Artifact Management', summary: 'Sonatype Nexus Repository' },
+    { icon: 'activity', title: 'Monitoring & Observability', summary: 'New Relic, Splunk' },
+    { icon: 'cloud', title: 'Cloud & Infrastructure', summary: 'AWS, Terraform, Ansible, AWS Migrations' },
     {
+      icon: 'pipeline',
       title: 'CI/CD Automation',
       summary: 'Jenkins Pipelines, Shared Libraries, Pipeline Templates',
     },
-    { title: 'Scripting', summary: 'Python, Groovy, Shell' },
-    { title: 'Automation', summary: 'Git, GitHub RBAC, Jenkins RBAC, Jira Automation' },
+    { icon: 'terminal', title: 'Scripting', summary: 'Python, Groovy, Shell' },
+    { icon: 'bot', title: 'Automation', summary: 'Git, GitHub RBAC, Jenkins RBAC, Jira Automation' },
     {
+      icon: 'wrench',
       title: 'Operations',
       summary: 'Linux Administration, Patching, Platform Upgrades, Production Support, Troubleshooting',
     },
@@ -281,36 +286,42 @@ export const resume: Resume = {
   ],
   projects: [
     {
+      category: 'Migration', icon: 'pull',
       title: 'GitHub Cloud Migration',
       context: 'AFS/CMS · Jun 2021 – Nov 2026',
       summary: 'Moved repositories and workflows from GitHub Enterprise to GitHub Cloud, including access mapping and webhook and pipeline changes, with minimal disruption.',
       tags: ['GitHub', 'CI/CD'],
     },
     {
+      category: 'Automation', icon: 'refresh',
       title: 'Patch Automation',
       context: 'AFS/CMS · Jun 2021 – Nov 2026',
       summary: 'Replaced manual patching with a Repo Sync solution on AWS, plus Ansible playbooks for configuration and patching.',
       tags: ['EventBridge', 'Step Functions', 'DataSync', 'Ansible'],
     },
     {
+      category: 'Migration', icon: 'servers',
       title: 'RHEL 7 → 8 → 9 Migration',
       context: 'AFS/CMS · Jun 2021 – Nov 2026',
       summary: 'Led the RHEL 7 to 8.10 to 9 migrations in validated, reversible phases.',
       tags: ['RHEL'],
     },
     {
+      category: 'Automation', icon: 'cost',
       title: 'AWS Cost Automation',
       context: 'AFS/CMS · Jun 2021 – Nov 2026',
       summary: 'Built Lambda functions that clean up unused EBS volumes, snapshots and AMIs, cutting AWS costs by 30%.',
       tags: ['Python', 'Lambda'],
     },
     {
+      category: 'CI/CD', icon: 'pipeline',
       title: 'Standardized Build Pipeline',
       context: 'AFS/CMS · Jun 2021 – Nov 2026',
       summary: 'Moved applications onto a single build pipeline with quality and policy gates that block non-compliant code.',
       tags: ['CloudBees CI', 'Groovy', 'SonarQube', 'Fortify'],
     },
     {
+      category: 'Migration', icon: 'transfer',
       title: 'AWS Account Migration',
       context: 'AFS/CMS · May 2019 – May 2021',
       summary: 'Migrated 10 applications and their infrastructure between AWS accounts, with cutover planning, validation and rollback.',
@@ -319,6 +330,7 @@ export const resume: Resume = {
   ],
   skills: [
     {
+      icon: 'cloud',
       title: 'Cloud (AWS)',
       wide: true,
       items: [
@@ -344,10 +356,12 @@ export const resume: Resume = {
       ],
     },
     {
+      icon: 'blocks',
       title: 'Infrastructure as Code & Config',
       items: ['Terraform', 'Ansible', 'Packer', 'CloudFormation', 'Chef'],
     },
     {
+      icon: 'pipeline',
       title: 'CI/CD & Build',
       items: [
         'Jenkins',
@@ -361,6 +375,7 @@ export const resume: Resume = {
       ],
     },
     {
+      icon: 'shield',
       title: 'DevSecOps & Security',
       items: [
         'SonarQube',
@@ -372,18 +387,22 @@ export const resume: Resume = {
       ],
     },
     {
+      icon: 'boxes',
       title: 'Containers & Orchestration',
       items: ['Docker', { name: 'Kubernetes', search: 'Kubernetes|EKS' }, 'OpenShift', 'Helm'],
     },
     {
+      icon: 'git',
       title: 'Source Control & Artifacts',
       items: ['Git', 'GitHub', 'Bitbucket', { name: 'Sonatype Nexus', search: 'Nexus' }, 'Artifactory'],
     },
     {
+      icon: 'terminal',
       title: 'Scripting',
       items: ['Python', { name: 'Bash/Shell', search: 'Bash|Shell' }, 'Groovy', 'JavaScript'],
     },
     {
+      icon: 'monitor',
       title: 'Operating Systems',
       items: [
         { name: 'RHEL 7/8/9', search: 'RHEL|Red Hat' },
@@ -394,6 +413,7 @@ export const resume: Resume = {
       ],
     },
     {
+      icon: 'chart',
       title: 'Monitoring & Logging',
       items: ['Splunk', 'New Relic', 'Datadog', 'CloudWatch', 'Elasticsearch'],
     },

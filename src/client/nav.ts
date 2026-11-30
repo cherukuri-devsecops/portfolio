@@ -1,6 +1,26 @@
 import { all, byId } from './dom';
 
-/** Highlights the navigation link for the section being read. */
+// Opens and closes the menu that small screens use instead of the row of links.
+function initMenu(nav: HTMLElement): void {
+  const button = byId<HTMLButtonElement>('menu');
+  const set = (open: boolean): void => {
+    nav.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+
+  button.addEventListener('click', () => set(!nav.classList.contains('open')));
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    if (!nav.contains(target) || target.closest('a')) set(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+    set(false);
+    button.focus();
+  });
+}
+
+/** Highlights the navigation link for the section being read, and runs the menu. */
 export function initNav(): void {
   const links = all<HTMLAnchorElement>('nav .links a');
   const sections = links.map((link) => byId(link.hash.slice(1)));
@@ -19,12 +39,8 @@ export function initNav(): void {
     if (next === current) return;
 
     current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'true');
     current = next;
-    if (!next) return;
-    next.setAttribute('aria-current', 'true');
-    // On narrow screens the links scroll sideways; keep the current one in view.
-    const strip = next.parentElement!;
-    strip.scrollTo({ left: next.offsetLeft - (strip.clientWidth - next.offsetWidth) / 2 });
   }
 
   function queue(): void {
@@ -33,6 +49,7 @@ export function initNav(): void {
     requestAnimationFrame(update);
   }
 
+  initMenu(links[0].closest('nav')!);
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
   update();

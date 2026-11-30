@@ -24,10 +24,10 @@ check reports missing or misspelled fields.
 |---|---|
 | `src/content/` | Resume text and its types |
 | `src/render/` | Turns the content into HTML at build time |
-| `src/client/` | Browser features: search, navigation, theme, email copy, card effects, 3D sphere |
+| `src/client/` | Browser features: search, menu, project filters, typing line, theme, email copy, card effects, 3D sphere |
 | `src/styles.css` | Styles |
 | `index.html` | Page shell |
-| `public/` | Files copied as they are |
+| `public/` | Files copied as they are, including your photo, `profile.jpg` |
 
 ## Deploy
 

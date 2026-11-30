@@ -1,81 +1,119 @@
 // One function for each section of the page.
 import type { Job, Resume, Skill } from '../content/types.ts';
-import { html, Html } from './html.ts';
+import { html, type Html } from './html.ts';
+import { icon, type IconName } from './icons.ts';
 
 const SECTIONS = ['About', 'Expertise', 'Experience', 'Projects', 'Skills', 'Certifications', 'Contact'];
 
 const chips = (items: string[], extraClass = ''): Html =>
   html`<ul class="chips${extraClass}">${items.map((item) => html`<li>${item}</li>`)}</ul>`;
 
-const section = (id: string, heading: string, body: Html): Html => html`<section id="${id}">
-<h2>${heading}</h2>
+const tile = (name: IconName): Html => html`<span class="icon">${icon(name)}</span>`;
+
+interface Heading {
+  id: string;
+  eyebrow: string;
+  title: string;
+  centred?: boolean;
+  /** Shade the whole width, to separate the section from its neighbours. */
+  band?: boolean;
+}
+
+const section = ({ id, eyebrow, title, centred, band }: Heading, body: Html): Html =>
+  html`<section id="${id}"${band ? html` class="band"` : ''}>
+<div class="section-head${centred ? ' centred' : ''}">
+<p class="eyebrow">${eyebrow}</p>
+<h2>${title}</h2>
+</div>
 ${body}
 </section>`;
 
 const initials = (name: string): string => name.split(/\s+/).map((word) => word[0]).join('');
 
-// A circle, half filled: the usual sign for switching between light and dark.
-const THEME_ICON = new Html(
-  '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
-    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>' +
-    '<path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>',
-);
+/** The first part of the role is the job title; the rest are specialities. */
+const roleParts = (role: string): string[] => role.split('|').map((part) => part.trim());
 
-export const nav = (name: string): Html => html`<nav aria-label="Page sections">
+export const nav = ({ name, role }: Resume['profile']): Html => html`<nav aria-label="Page sections">
 <div class="bar">
-<a class="brand" href="#top" aria-label="Back to top">${initials(name)}</a>
-<div class="links">
+<a class="brand" href="#top" aria-label="Back to top">
+<span class="mark">${initials(name)}</span>
+<span class="who"><strong>${name}</strong><small>${roleParts(role)[0]}</small></span>
+</a>
+<div class="links" id="menu-links">
 ${SECTIONS.map((label) => html`<a href="#${label.toLowerCase()}">${label}</a>`)}
 </div>
-<button type="button" id="theme" aria-label="Switch light or dark theme" title="Switch theme">${THEME_ICON}</button>
+<button type="button" class="round" id="theme" aria-label="Switch light or dark theme" title="Switch theme">${icon('contrast')}</button>
+<button type="button" class="round" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+<span class="when-closed">${icon('menu')}</span><span class="when-open">${icon('close')}</span>
+</button>
 </div>
 </nav>`;
 
-export const header = ({ name, role, location, intro }: Resume['profile']): Html => {
-  // The first part of the role is the job title; the rest are shown as tags.
-  const [title, ...tags] = role.split('|').map((part) => part.trim());
+export const header = ({ name, role, location, intro, watermark, photo }: Resume['profile']): Html => {
+  const [title, ...specialities] = roleParts(role);
   return html`<header id="top">
+<div class="watermark" aria-hidden="true" data-word="${watermark}"></div>
 <div class="wrap">
 <div class="hero">
 <p class="place">${location}</p>
+<div class="identity">
+${photo ? html`<img class="photo" src="/${photo}" alt="Portrait of ${name}" width="640" height="640" fetchpriority="high">` : ''}
+<div>
 <h1>${name}</h1>
 <p class="role">${title}</p>
-<ul class="tags">${tags.map((tag) => html`<li>${tag}</li>`)}</ul>
+</div>
+</div>
 <p class="intro">${intro}</p>
+<div class="terminal" id="terminal" aria-hidden="true" hidden><span class="prompt">&gt;</span><span id="typed"></span><span class="caret"></span></div>
+<ul class="tags" id="tags">${specialities.map((tag) => html`<li>${tag}</li>`)}</ul>
 <div class="actions">
-<a class="button primary" href="#experience">View experience</a>
+<a class="button primary" href="#experience">View experience ${icon('arrow')}</a>
 <a class="button" href="#contact">Get in touch</a>
 </div>
 </div>
 <div class="sphere-box" id="sphere-box" hidden>
+<div class="orbit">
 <div class="sphere" id="sphere" aria-hidden="true"></div>
+</div>
 <p>Drag to rotate · click a skill to see where it was used</p>
 </div>
 </div>
 </header>`;
 };
 
-export const about = ({ about: paragraphs, stats }: Resume): Html =>
-  section('about', 'About', html`<div class="card">
+export const about = ({ about: paragraphs, stats, contact: { linkedIn } }: Resume): Html =>
+  section({ id: 'about', eyebrow: '01 — Profile', title: 'About me.' }, html`<div class="about">
+<div class="card story">
 ${paragraphs.map((text) => html`<p>${text}</p>`)}
+<div class="actions">
+<a class="button solid" href="#contact">Get in touch ${icon('arrow')}</a>
+<a class="button outline" href="${linkedIn}" target="_blank" rel="noopener">LinkedIn</a>
+</div>
 </div>
 <div class="stats">
-${stats.map((s) => html`<div class="card"><strong>${s.value}</strong><span>${s.label}</span></div>`)}
+${stats.map((s) => html`<div class="card">${tile(s.icon)}<strong>${s.value}</strong><span>${s.label}</span></div>`)}
+</div>
 </div>`);
 
 export const expertise = (items: Resume['expertise']): Html =>
-  section('expertise', 'Expertise', html`<div class="expertise">
+  section({ id: 'expertise', eyebrow: '02 — Stack & craft', title: 'Expertise.', band: true }, html`<div class="expertise">
 ${items.map((item) => html`<div class="card">
+${tile(item.icon)}
 <h3>${item.title}</h3>
-<p>${item.summary}</p>
+${chips(item.summary.split(',').map((tool) => tool.trim()))}
 </div>`)}
 </div>`);
 
-const job = (j: Job): Html => html`<details class="job card"${j.open ? html` open` : ''}>
+const job = (j: Job): Html => {
+  const [dates, ...place] = j.period.split(' · ');
+  return html`<details class="job card"${j.open ? html` open` : ''}>
 <summary>
+<span class="meta">
+<span class="when">${icon('calendar')} ${dates}</span>
+${place.length ? html`<span class="where-badge">${icon('pin')} ${place.join(' · ')}</span>` : ''}
+</span>
 <h3>${j.title}</h3>
-<span class="org">${j.organisation}</span>
-<span class="when">${j.period}</span>
+<span class="org">${icon('building')} ${j.organisation}</span>
 </summary>
 <div class="body">
 <ul class="duties">
@@ -85,48 +123,65 @@ ${j.duties.map((d) => html`<li><strong>${d.label}:</strong> ${d.text}</li>`)}
 ${chips(j.environment, ' env')}
 </div>
 </details>`;
+};
 
 export const experience = (jobs: Job[]): Html =>
-  section('experience', 'Professional Experience', html`<div class="toolbar" id="toolbar" hidden>
+  section({ id: 'experience', eyebrow: '03 — Journey', title: 'Work experience.', centred: true }, html`<div class="journey">
+<div class="toolbar" id="toolbar" hidden>
 <input type="search" id="search" placeholder="Search experience, e.g. Terraform" aria-label="Search experience">
 <button type="button" id="toggle-all">Expand all</button>
 </div>
 <p class="status" id="status" role="status"></p>
 <div class="timeline">
 ${jobs.map(job)}
+</div>
 </div>`);
 
-export const projects = (items: Resume['projects']): Html =>
-  section('projects', 'Projects', html`<div class="projects">
-${items.map((p) => html`<article class="card">
+export const projects = (items: Resume['projects']): Html => {
+  const categories = [...new Set(items.map((p) => p.category))];
+  const filter = (value: string, label: string, count: number): Html =>
+    html`<button type="button" data-category="${value}" aria-pressed="${String(!value)}">${label} <small>${String(count)}</small></button>`;
+
+  return section({ id: 'projects', eyebrow: '04 — Selected work', title: 'Projects.', centred: true, band: true }, html`<div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
+${filter('', 'All projects', items.length)}
+${categories.map((c) => filter(c, c, items.filter((p) => p.category === c).length))}
+</div>
+<div class="projects">
+${items.map((p) => html`<article class="card" data-category="${p.category}">
+<div class="card-top">${tile(p.icon)}<span class="badge">${p.category}</span></div>
 <h3>${p.title}</h3>
 <p class="where">${p.context}</p>
 <p>${p.summary}</p>
 ${chips(p.tags)}
 </article>`)}
 </div>`);
+};
 
 const skill = (s: Skill): Html =>
   typeof s === 'string' ? html`<li>${s}</li>` : html`<li data-q="${s.search}">${s.name}</li>`;
 
 export const skills = (groups: Resume['skills']): Html =>
-  section('skills', 'Technical Skills', html`<p class="hint" id="skill-hint" hidden>Select an outlined skill to see where it was used.</p>
+  section({ id: 'skills', eyebrow: '05 — Toolbox', title: 'Technical skills.' }, html`<p class="hint" id="skill-hint" hidden>Select an outlined skill to see where it was used.</p>
 <div class="skills">
 ${groups.map((g) => html`<div class="card${g.wide ? ' wide' : ''}">
-<h3>${g.title}</h3>
+<div class="card-title">${tile(g.icon)}<h3>${g.title}</h3></div>
 <ul class="chips">${g.items.map(skill)}</ul>
 </div>`)}
 </div>`);
 
 export const certifications = (items: Resume['certifications']): Html =>
-  section('certifications', 'Certifications', html`${items.map((c) => html`<div class="card">
+  section({ id: 'certifications', eyebrow: '06 — Credentials', title: 'Certifications.', centred: true, band: true }, html`<div class="certs">
+${items.map((c) => html`<div class="card">
+${tile('award')}
 <h3>${c.title}</h3>
 <p>${c.detail}</p>
-</div>`)}`);
+</div>`)}
+</div>`);
 
 export const education = (items: Resume['education']): Html =>
-  section('education', 'Education', html`<div class="edu">
+  section({ id: 'education', eyebrow: '07 — Studies', title: 'Education.', centred: true }, html`<div class="edu">
 ${items.map((e) => html`<div class="card">
+${tile('education')}
 <h3>${e.degree}</h3>
 <p>${e.school}<br>${e.dates}</p>
 </div>`)}
@@ -134,7 +189,7 @@ ${items.map((e) => html`<div class="card">
 
 export const contact = ({ heading, blurb, email, linkedIn }: Resume['contact']): Html => {
   const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
-  return section('contact', 'Contact', html`<div class="card contact">
+  return section({ id: 'contact', eyebrow: '08 — Contact', title: 'Get in touch.', band: true }, html`<div class="card contact">
 <div>
 <h3>${heading}</h3>
 <p>${blurb}</p>
@@ -147,3 +202,7 @@ export const contact = ({ heading, blurb, email, linkedIn }: Resume['contact']):
 </div>
 </div>`);
 };
+
+/** A round button in the corner that jumps to the contact section. */
+export const contactShortcut = (): Html =>
+  html`<a class="shortcut" href="#contact" aria-label="Contact me" title="Contact me">${icon('message')}</a>`;
