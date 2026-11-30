@@ -145,6 +145,14 @@ header .intro { max-width: 620px; margin: 20px 0 32px; font-size: 1.05rem; color
   box-shadow: 0 0 80px rgb(59 130 246 / .25), inset -24px -24px 60px rgb(0 0 0 / .35);
   transform: translate(-50%, -50%);
 }
+/* the WebGL scene, drawn between the glow and the skill labels */
+.sphere canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .sphere button {
   position: absolute;
   top: 50%;
@@ -236,7 +244,7 @@ h3 { margin: 0 0 14px; font-size: 1rem; font-weight: 650; letter-spacing: -.01em
   transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
 }
 .stats .card:hover, .expertise .card:hover, .projects .card:hover, .skills .card:hover, .edu .card:hover {
-  /* --rx and --ry follow the mouse (set in effects-3d.js) */
+  /* --rx and --ry follow the mouse (set in src/client/tilt.ts) */
   transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
   box-shadow: var(--shadow-lift);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--line));

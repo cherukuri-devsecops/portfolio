@@ -1,0 +1,431 @@
+// All the text on the resume. Edit this file to update the site.
+import type { Resume } from './types.ts';
+
+export const resume: Resume = {
+  meta: {
+    title: 'Sri Ram Cherukuri | Senior DevSecOps Engineer',
+    description: 'Senior DevSecOps Engineer: enterprise platform engineering, CI/CD automation, AWS and Terraform.',
+  },
+  profile: {
+    name: 'Sri Ram Cherukuri',
+    role: 'Senior DevSecOps Engineer | Enterprise Platform Engineering | CloudBees CI | Jenkins | Sonatype Nexus & IQ | Fortify | SonarQube | AWS | Terraform',
+    location: 'Winchester, VA',
+    intro: 'Focused on building secure, scalable, reliable enterprise DevSecOps platforms through automation, monitoring, continuous improvement and cloud engineering.',
+  },
+  about: [
+    'Senior DevSecOps Engineer specializing in enterprise DevSecOps platform engineering, CI/CD automation, cloud migrations, security integrations, monitoring and infrastructure modernization.',
+    'Hands-on experience with AWS account-to-account and on-premises-to-AWS migrations, infrastructure automation using Terraform and Ansible, blue-green deployments and auto scaling.',
+  ],
+  stats: [
+    { value: '9+', label: 'years in cloud, DevOps and Linux' },
+    { value: '30%', label: 'AWS cost reduction through Lambda cleanup automation' },
+    { value: '10', label: 'applications migrated between AWS accounts' },
+    { value: '7→9', label: 'Red Hat migrations led, from RHEL 7 to 8 to 9' },
+  ],
+  expertise: [
+    {
+      title: 'DevSecOps',
+      summary: 'CloudBees Core CI, Jenkins, Fortify, SonarQube, Nexus IQ, Nessus, OWASP ZAP',
+    },
+    { title: 'Artifact Management', summary: 'Sonatype Nexus Repository' },
+    { title: 'Monitoring & Observability', summary: 'New Relic, Splunk' },
+    { title: 'Cloud & Infrastructure', summary: 'AWS, Terraform, Ansible, AWS Migrations' },
+    {
+      title: 'CI/CD Automation',
+      summary: 'Jenkins Pipelines, Shared Libraries, Pipeline Templates',
+    },
+    { title: 'Scripting', summary: 'Python, Groovy, Shell' },
+    { title: 'Automation', summary: 'Git, GitHub RBAC, Jenkins RBAC, Jira Automation' },
+    {
+      title: 'Operations',
+      summary: 'Linux Administration, Patching, Platform Upgrades, Production Support, Troubleshooting',
+    },
+  ],
+  jobs: [
+    {
+      title: 'Sr. Cloud/DevSecOps Engineer',
+      organisation: 'CloudScape LLC · Client: Accenture Federal Services (AFS/CMS)',
+      period: 'Jun 2021 – Nov 2026 · Winchester, VA',
+      open: true,
+      duties: [
+        {
+          label: 'DevSecOps toolchain',
+          text: 'Installed, upgraded and configured Jenkins/CloudBees CI, Nexus, Nexus IQ, SonarQube, Fortify, ReadyAPI, ZAP and Nessus, automated end to end with Ansible.',
+        },
+        {
+          label: 'Pipelines and security',
+          text: 'Moved applications onto a single build pipeline (CloudBees templates, Jenkins shared libraries, Groovy) with quality and policy gates that block non-compliant code.',
+        },
+        {
+          label: 'GitHub migration',
+          text: 'Moved repositories and workflows from GitHub Enterprise to GitHub Cloud, including access mapping and webhook and pipeline changes, with minimal disruption.',
+        },
+        {
+          label: 'Infrastructure as Code',
+          text: 'Reusable Terraform modules, S3/DynamoDB remote state, and Packer/Ansible golden AMIs.',
+        },
+        {
+          label: 'Patching and OS migrations',
+          text: 'Replaced manual patching with a Repo Sync solution (EventBridge, Step Functions, DataSync, S3, CloudFront, Route 53) and led RHEL 7 to 8.10 to 9 migrations in validated, reversible phases.',
+        },
+        {
+          label: 'Availability and releases',
+          text: 'Auto scaling behind ELBs, zero-downtime blue-green deployments, and security groups migrated to prefix lists via Terraform.',
+        },
+        {
+          label: 'Cost automation',
+          text: 'Python Lambda functions that clean up unused EBS volumes, snapshots and AMIs, cutting AWS costs by 30%.',
+        },
+        {
+          label: 'Containers',
+          text: 'Docker and OpenShift deployments (Helm, Operators) with Blue-Green and Canary releases; EKS proofs of concept for the DevSecOps tools.',
+        },
+        {
+          label: 'Operations',
+          text: 'Splunk and New Relic monitoring, GitHub/Jenkins RBAC, quarterly tool upgrades.',
+        },
+      ],
+      environment: [
+        'AWS',
+        'EC2',
+        'S3',
+        'RDS',
+        'Lambda',
+        'EventBridge',
+        'Step Functions',
+        'EKS',
+        'CloudWatch',
+        'Route 53',
+        'Terraform',
+        'Ansible',
+        'Packer',
+        'Jenkins/CloudBees CI',
+        'Groovy',
+        'Nexus',
+        'Nexus IQ',
+        'SonarQube',
+        'Fortify',
+        'ReadyAPI',
+        'ZAP',
+        'Nessus',
+        'GitHub',
+        'Docker',
+        'OpenShift',
+        'Helm',
+        'Python',
+        'Bash',
+        'Tomcat',
+        'Splunk',
+        'New Relic',
+        'RHEL 7/8/9',
+      ],
+    },
+    {
+      title: 'AWS/DevOps Engineer',
+      organisation: 'CloudScape LLC · Client: Accenture Federal Services (AFS/CMS)',
+      period: 'May 2019 – May 2021 · Reston, VA',
+      duties: [
+        {
+          label: 'Toolchain administration',
+          text: 'Ran day-to-day operations, access, upgrades and troubleshooting for Jenkins/CloudBees CI, Nexus, Nexus IQ, SonarQube, Fortify and OWASP ZAP.',
+        },
+        {
+          label: 'AWS account migration',
+          text: 'Migrated 10 applications and their infrastructure between AWS accounts, with cutover planning, validation and rollback to keep downtime minimal.',
+        },
+        {
+          label: 'Automation',
+          text: 'Used Ansible playbooks and roles to install, configure and upgrade the tools, so environments could be rebuilt consistently.',
+        },
+        {
+          label: 'Infrastructure as Code',
+          text: 'Provisioned the platform’s AWS infrastructure (VPC, EC2, IAM, security groups, load balancers, Auto Scaling) with Terraform, with changes reviewed in Git.',
+        },
+        {
+          label: 'Pipeline modernization',
+          text: 'Converted legacy Jenkins freestyle jobs to Pipeline-as-Code using Groovy and shared libraries, standardizing build, scan and deploy stages and cutting job maintenance.',
+        },
+        {
+          label: 'Quality and security gates',
+          text: 'Configured SonarQube quality profiles and gates that block code failing coverage, bug, vulnerability and code-smell thresholds, and added Nexus IQ, Fortify and ZAP scans with policy gates.',
+        },
+        {
+          label: 'Nexus management',
+          text: 'Managed repositories, access control, artifact cleanup and license compliance.',
+        },
+        {
+          label: 'Patching and upgrades',
+          text: 'Ran monthly Linux patching and quarterly tool upgrades with staging validation, rolling rollout and post-change verification.',
+        },
+        {
+          label: 'Production support',
+          text: 'Troubleshot build, deployment and infrastructure issues, performed root-cause analysis, and documented runbooks and SOPs.',
+        },
+      ],
+      environment: [
+        'AWS',
+        'EC2',
+        'VPC',
+        'IAM',
+        'S3',
+        'ELB',
+        'Auto Scaling',
+        'CloudWatch',
+        'Terraform',
+        'Ansible',
+        'Jenkins/CloudBees CI',
+        'Groovy',
+        'Nexus',
+        'Nexus IQ',
+        'SonarQube',
+        'Fortify',
+        'OWASP ZAP',
+        'Git/GitHub',
+        'Python',
+        'Shell',
+        'RHEL',
+      ],
+    },
+    {
+      title: 'AWS/DevOps Engineer',
+      organisation: 'CloudScape LLC · Client: Cigna',
+      period: 'Feb 2018 – Apr 2019 · Sunrise, FL',
+      duties: [
+        {
+          label: 'Infrastructure as Code',
+          text: 'Provisioned AWS infrastructure (VPC, EC2, IAM, load balancers, Auto Scaling) with Terraform modules managed in Git with peer review and remote state.',
+        },
+        {
+          label: 'Cloud migration',
+          text: 'Migrated on-premises applications to AWS with cutover planning, validation and rollback procedures to keep downtime minimal.',
+        },
+        {
+          label: 'High availability',
+          text: 'Built highly available infrastructure with Elastic Load Balancers, Auto Scaling and multi-AZ placement, backed by recovery processes to meet RTO/RPO targets.',
+        },
+        {
+          label: 'Security',
+          text: 'Enforced least-privilege IAM, network segmentation, encryption and consistent resource tagging.',
+        },
+        {
+          label: 'Releases and CI/CD',
+          text: 'Built Jenkins pipelines with Groovy and implemented blue-green deployments with parallel environments and traffic switching for zero-downtime releases and instant rollback.',
+        },
+        {
+          label: 'Patching and configuration',
+          text: 'Ran monthly Linux patching with staging validation and rolling rollout, and automated server configuration and patching with Ansible.',
+        },
+        {
+          label: 'Monitoring and support',
+          text: 'Monitored infrastructure and application logs with CloudWatch and Elasticsearch, resolved production incidents within SLA, and documented runbooks and SOPs to prevent repeat failures.',
+        },
+      ],
+      environment: [
+        'AWS',
+        'Terraform',
+        'Ansible',
+        'Jenkins',
+        'Groovy',
+        'Elastic Load Balancers',
+        'CloudWatch',
+        'Elasticsearch',
+        'RHEL',
+        'Git/GitHub',
+        'Shell scripting',
+      ],
+    },
+    {
+      title: 'Junior Linux Administrator',
+      organisation: 'Galaxy I Technologies India Pvt. Ltd.',
+      period: 'Jul 2013 – Aug 2014 · India',
+      duties: [
+        {
+          label: 'Server administration',
+          text: 'Supported Red Hat Enterprise Linux and Ubuntu servers in production and staging environments.',
+        },
+        {
+          label: 'Access management',
+          text: 'Managed user accounts, groups, permissions and sudo access, and assisted with LDAP and Active Directory authentication.',
+        },
+        {
+          label: 'Patching',
+          text: 'Applied OS updates and security patches with yum, apt and RPM under senior guidance, following change-control schedules.',
+        },
+        {
+          label: 'Automation',
+          text: 'Wrote Bash scripts to automate log cleanup, disk checks and report generation.',
+        },
+        {
+          label: 'Monitoring and incidents',
+          text: 'Monitored server health and logs with Splunk and system tools, and resolved and escalated incidents through to closure.',
+        },
+        {
+          label: 'Storage, backup and security',
+          text: 'Handled disk partitioning, LVM and RAID, scheduled cron/rsync backups with restore verification, and applied iptables and SELinux hardening checklists.',
+        },
+      ],
+      environment: [
+        'RHEL',
+        'Ubuntu',
+        'Bash',
+        'Apache',
+        'Nginx',
+        'LDAP/AD',
+        'Splunk',
+        'LVM/RAID',
+        'cron/rsync',
+        'iptables',
+        'SELinux',
+      ],
+    },
+  ],
+  projects: [
+    {
+      title: 'GitHub Cloud Migration',
+      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      summary: 'Moved repositories and workflows from GitHub Enterprise to GitHub Cloud, including access mapping and webhook and pipeline changes, with minimal disruption.',
+      tags: ['GitHub', 'CI/CD'],
+    },
+    {
+      title: 'Patch Automation',
+      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      summary: 'Replaced manual patching with a Repo Sync solution on AWS, plus Ansible playbooks for configuration and patching.',
+      tags: ['EventBridge', 'Step Functions', 'DataSync', 'Ansible'],
+    },
+    {
+      title: 'RHEL 7 → 8 → 9 Migration',
+      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      summary: 'Led the RHEL 7 to 8.10 to 9 migrations in validated, reversible phases.',
+      tags: ['RHEL'],
+    },
+    {
+      title: 'AWS Cost Automation',
+      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      summary: 'Built Lambda functions that clean up unused EBS volumes, snapshots and AMIs, cutting AWS costs by 30%.',
+      tags: ['Python', 'Lambda'],
+    },
+    {
+      title: 'Standardized Build Pipeline',
+      context: 'AFS/CMS · Jun 2021 – Nov 2026',
+      summary: 'Moved applications onto a single build pipeline with quality and policy gates that block non-compliant code.',
+      tags: ['CloudBees CI', 'Groovy', 'SonarQube', 'Fortify'],
+    },
+    {
+      title: 'AWS Account Migration',
+      context: 'AFS/CMS · May 2019 – May 2021',
+      summary: 'Migrated 10 applications and their infrastructure between AWS accounts, with cutover planning, validation and rollback.',
+      tags: ['AWS', 'Terraform'],
+    },
+  ],
+  skills: [
+    {
+      title: 'Cloud (AWS)',
+      wide: true,
+      items: [
+        'EC2',
+        'VPC',
+        'IAM',
+        'S3',
+        'RDS',
+        'Lambda',
+        'EKS',
+        'Auto Scaling',
+        { name: 'ELB', search: 'ELB|Elastic Load Balanc' },
+        'Route 53',
+        'CloudFront',
+        'CloudWatch',
+        'CloudTrail',
+        'EventBridge',
+        'Step Functions',
+        'DataSync',
+        'SNS',
+        'DynamoDB',
+        'API Gateway',
+      ],
+    },
+    {
+      title: 'Infrastructure as Code & Config',
+      items: ['Terraform', 'Ansible', 'Packer', 'CloudFormation', 'Chef'],
+    },
+    {
+      title: 'CI/CD & Build',
+      items: [
+        'Jenkins',
+        'CloudBees CI',
+        'Groovy',
+        'Pipeline-as-Code',
+        { name: 'Shared Libraries', search: 'Shared Librar' },
+        'Maven',
+        'Gradle',
+        'Node',
+      ],
+    },
+    {
+      title: 'DevSecOps & Security',
+      items: [
+        'SonarQube',
+        'Fortify',
+        { name: 'Nexus IQ (Lifecycle)', search: 'Nexus IQ|Nexus Lifecycle' },
+        { name: 'OWASP ZAP', search: 'ZAP' },
+        'ReadyAPI',
+        'Nessus',
+      ],
+    },
+    {
+      title: 'Containers & Orchestration',
+      items: ['Docker', { name: 'Kubernetes', search: 'Kubernetes|EKS' }, 'OpenShift', 'Helm'],
+    },
+    {
+      title: 'Source Control & Artifacts',
+      items: ['Git', 'GitHub', 'Bitbucket', { name: 'Sonatype Nexus', search: 'Nexus' }, 'Artifactory'],
+    },
+    {
+      title: 'Scripting',
+      items: ['Python', { name: 'Bash/Shell', search: 'Bash|Shell' }, 'Groovy', 'JavaScript'],
+    },
+    {
+      title: 'Operating Systems',
+      items: [
+        { name: 'RHEL 7/8/9', search: 'RHEL|Red Hat' },
+        'Amazon Linux 2/3',
+        'CentOS',
+        'Ubuntu',
+        'Windows',
+      ],
+    },
+    {
+      title: 'Monitoring & Logging',
+      items: ['Splunk', 'New Relic', 'Datadog', 'CloudWatch', 'Elasticsearch'],
+    },
+  ],
+  certifications: [
+    {
+      title: 'Red Hat OpenShift Developer I: Introduction to Containers with Podman',
+      detail: 'Red Hat · DO188 · Version 4.14',
+    },
+  ],
+  education: [
+    {
+      degree: 'M.S. in Information Technology',
+      school: 'University of North America, USA',
+      dates: 'Mar 2016 – Mar 2017',
+    },
+    {
+      degree: 'M.S. in Software Engineering',
+      school: 'Stratford University, USA',
+      dates: 'Aug 2014 – Dec 2015',
+    },
+    {
+      degree: 'B.Tech in Computer Science & Engineering',
+      school: 'Jawaharlal Nehru Technological University, Kakinada, India',
+      dates: 'Sep 2009 – May 2013',
+    },
+  ],
+  contact: {
+    heading: 'Let’s connect',
+    blurb: 'Winchester, VA · Reach me through LinkedIn or mail.',
+    email: 'ramcherukuri33@gmail.com',
+    linkedIn: 'https://www.linkedin.com/in/sri-ram-cherukuri',
+  },
+  footer: '© 2026 Sri Ram Cherukuri · Winchester VA, USA',
+};
