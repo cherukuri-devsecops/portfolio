@@ -21,8 +21,8 @@ function resumePage(): Plugin {
 }
 
 export default defineConfig({
-  // GitHub Pages serves this repository from /resume/.
-  base: '/resume/',
+  // Relative file paths, so the site works under any repository name or domain.
+  base: './',
   plugins: [resumePage()],
   build: {
     // Browsers with native light-dark(), so the theme switch is not rewritten.
