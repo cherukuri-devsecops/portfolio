@@ -1,4 +1,5 @@
 import { initCopyEmail } from './copy-email';
+import { initCursor } from './cursor';
 import { initNav } from './nav';
 import { initSearch } from './search';
 import { initTheme } from './theme';
@@ -14,6 +15,7 @@ initCopyEmail();
 initTilt();
 initProjects();
 initTyping();
+initCursor();
 
 // Three.js is large, so it loads separately and never delays the resume itself.
 import('./sphere')

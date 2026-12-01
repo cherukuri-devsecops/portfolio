@@ -11,6 +11,7 @@ page can be read by search engines, screen readers and browsers with JavaScript 
 - Search across work experience, and filters for projects
 - Light and dark themes
 - Layouts for desktop and mobile, and a print view of the resume
+- Cursor effect for mouse and trackpad users
 - Reduced motion for visitors who ask for it
 - Security checks in GitHub Actions that run before each deployment
 
@@ -66,6 +67,7 @@ Open the address that `npm run dev` prints.
 │   │   ├── typing.ts         # Typing line at the top of the page
 │   │   ├── theme.ts          # Light and dark switch
 │   │   ├── tilt.ts           # Card tilt and light effect
+│   │   ├── cursor.ts         # Dot and ring that follow the mouse
 │   │   ├── copy-email.ts     # Copy email button
 │   │   └── dom.ts            # Shared page helpers
 │   └── styles.css            # Colors, layout, mobile and print styles

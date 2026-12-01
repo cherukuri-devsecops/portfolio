@@ -746,6 +746,42 @@ footer {
 }
 
 /* ==========================================================================
+   Cursor effect (see src/client/cursor.ts)
+   ========================================================================== */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 400;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #22d3ee;
+  box-shadow: 0 0 12px 3px rgb(34 211 238 / .55);
+  transition: opacity .2s, scale .2s var(--ease);
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid #6366f1;
+  box-shadow: 0 0 18px rgb(99 102 241 / .35);
+  transition: opacity .2s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .2s;
+}
+.cursor-dot.visible, .cursor-ring.visible { opacity: 1; }
+/* larger ring over anything clickable */
+.cursor-ring.over-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgb(99 102 241 / .16); }
+.cursor-dot.over-link { scale: .6; }
+.cursor-ring.pressed { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: rgb(34 211 238 / .22); }
+/* out of the way while typing */
+.cursor-dot.over-text, .cursor-ring.over-text { opacity: 0; }
+
+/* ==========================================================================
    Motion
    ========================================================================== */
 @keyframes rise {
@@ -912,7 +948,7 @@ header::before { animation: drift 16s ease-in-out infinite alternate; }
   header .tags, header .tags.replaced { position: static; display: block; width: auto; height: auto; max-width: none; margin-top: 4px; overflow: visible; clip-path: none; white-space: normal; }
   header .tags li { display: inline; padding: 0; border: 0; background: none; color: #222; font-size: 9.5pt; }
   header .tags li + li::before { content: " | "; }
-  header .photo, #projects, #contact, .sphere-box, .actions, .terminal, .watermark, .shortcut, header::before, header::after,
+  .cursor-dot, .cursor-ring, header .photo, #projects, #contact, .sphere-box, .actions, .terminal, .watermark, .shortcut, header::before, header::after,
   header .place::before, nav, .toolbar, .status, .hint, footer, .icon, .job summary svg,
   .job summary::after, .job::before, .timeline::before { display: none !important; }
   .wrap { max-width: none; padding: 0; }
