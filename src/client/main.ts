@@ -1,5 +1,6 @@
 import { initCopyEmail } from './copy-email';
 import { initCursor } from './cursor';
+import { initFlip } from './flip';
 import { initNav } from './nav';
 import { initSearch } from './search';
 import { initTheme } from './theme';
@@ -7,7 +8,9 @@ import { initProjects } from './projects';
 import { initTilt } from './tilt';
 import { initTyping } from './typing';
 
-// The sphere copies the skill buttons, so the search must start first.
+// The search keeps a copy of each duty's markup, so the flip cards must be built first.
+// The sphere copies the skill buttons, so the search must start before it.
+initFlip();
 initSearch();
 initTheme();
 initNav();

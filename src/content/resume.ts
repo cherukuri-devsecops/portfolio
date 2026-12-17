@@ -3,19 +3,19 @@ import type { Resume } from './types.ts';
 
 export const resume: Resume = {
   meta: {
-    title: 'Sri Ram Cherukuri | Senior DevSecOps Engineer',
-    description: 'Senior DevSecOps Engineer: enterprise platform engineering, CI/CD automation, AWS and Terraform.',
+    title: 'Sri Ram Cherukuri | Senior Cloud/DevSecOps Engineer',
+    description: 'Senior Cloud/DevSecOps Engineer: enterprise platform engineering, CI/CD automation, AWS and Terraform.',
   },
   profile: {
     watermark: 'DevSecOps',
     photo: 'profile.jpg',
     name: 'Sri Ram Cherukuri',
-    role: 'Senior DevSecOps Engineer | Enterprise Platform Engineering | CloudBees CI | Jenkins | Sonatype Nexus & IQ | Fortify | SonarQube | AWS | Terraform',
+    role: 'Senior Cloud/DevSecOps Engineer | Enterprise Platform Engineering | CloudBees CI | Jenkins | Sonatype Nexus & IQ | Fortify | SonarQube | AWS | Terraform',
     location: 'Winchester, VA',
     intro: 'Focused on building secure, scalable, reliable enterprise DevSecOps platforms through automation, monitoring, continuous improvement and cloud engineering.',
   },
   about: [
-    'Senior DevSecOps Engineer specializing in enterprise DevSecOps platform engineering, CI/CD automation, cloud migrations, security integrations, monitoring and infrastructure modernization.',
+    'Senior Cloud/DevSecOps Engineer specializing in enterprise DevSecOps platform engineering, CI/CD automation, cloud migrations, security integrations, monitoring and infrastructure modernization.',
     'Hands-on experience with AWS account-to-account and on-premises-to-AWS migrations, infrastructure automation using Terraform and Ansible, blue-green deployments and auto scaling.',
   ],
   stats: [

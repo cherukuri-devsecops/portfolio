@@ -82,7 +82,10 @@ export function initSearch(): void {
       const duties = all('.duties li', job);
       const hits = [...duties, ...all('.env li', job)].filter((li) => matches(li, re));
       for (const li of duties) li.hidden = !hits.includes(li);
-      for (const li of hits) highlight(li, re);
+      for (const li of hits) {
+        highlight(li, re);
+        li.querySelector('.flip')?.setAttribute('aria-expanded', 'true'); // show the match
+      }
       job.hidden = !hits.length;
       job.open = hits.length > 0;
       if (hits.length) found++;

@@ -642,6 +642,30 @@ h3 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 600; letter-spacing: -.0
   line-height: 1.6;
 }
 .job ul.duties strong { display: block; margin-bottom: 3px; color: var(--text); font-weight: 650; }
+
+/* Flip cards. Both faces share one grid cell, so a card keeps its size when it turns. */
+.job ul.duties.flips li { display: grid; padding: 0; background: none; perspective: 900px; }
+.job ul.duties.flips li[hidden] { display: none; }
+.flip { display: grid; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.flip-inner { display: grid; transform-style: preserve-3d; transition: transform .6s var(--ease); }
+.flip[aria-expanded="true"] .flip-inner { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: visibility .3s, border-color .2s;
+}
+.face.front { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.face.front strong { margin: 0; }
+.face.front::after { content: "↻"; color: var(--accent); font-size: 1.1rem; }
+.face.back { visibility: hidden; transform: rotateY(180deg); }
+.flip[aria-expanded="true"] .front { visibility: hidden; }
+.flip[aria-expanded="true"] .back { visibility: visible; }
+.flip:hover .face { border-color: var(--accent); }
 .env-label {
   margin: 26px 0 12px;
   color: var(--muted);
@@ -986,5 +1010,9 @@ header::before { animation: drift 16s ease-in-out infinite alternate; }
   .job ul.duties { display: block; }
   .job ul.duties li { display: list-item; margin: 0 0 3px 16px; padding: 0; background: none; color: #000; font-size: inherit; list-style: disc; }
   .job ul.duties strong { display: inline; }
+  .job ul.duties.flips li[hidden] { display: list-item; }
+  .flip, .flip-inner { display: block; transform: none !important; }
+  .face.front { display: none; }
+  .face.back { display: block; padding: 0; border: 0; background: none; visibility: visible !important; transform: none; }
   .env-label { margin: 8px 0 6px; }
 }
