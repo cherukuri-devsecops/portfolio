@@ -113,20 +113,6 @@ export const resume: Resume = {
         detail: 'Ran Splunk and New Relic monitoring for the platform, with quarterly tool upgrades and production support.',
       },
     ],
-    site: {
-      text: 'This site is built the same way. Every change is scanned before it is published, and the workflows are public.',
-      checks: [
-        'Secret scan (Gitleaks)',
-        'Dependency audit (npm)',
-        'Workflow scan (zizmor)',
-        'Code scan (CodeQL)',
-        'Dependency review',
-        'OWASP ZAP baseline',
-        'Dependabot updates',
-        'Actions pinned to commits',
-      ],
-      repo: 'https://github.com/cherukuri-devsecops/portfolio',
-    },
   },
   jobs: [
     {

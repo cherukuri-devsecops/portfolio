@@ -28,5 +28,6 @@ ${sections.contact(resume.contact)}
 <footer>
 <div class="wrap">${resume.footer}</div>
 </footer>
-${sections.contactShortcut()}`.value;
+${sections.contactShortcut()}
+${sections.resumeDialog(resume)}`.value;
 }

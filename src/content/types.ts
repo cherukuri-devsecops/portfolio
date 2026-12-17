@@ -31,11 +31,10 @@ export interface Resume {
   /** Separate the tools in "summary" with commas; each one is shown as a tag. */
   expertise: { title: string; summary: string; icon: IconName }[];
   jobs: Job[];
-  /** The stages of a secure delivery pipeline, and the checks this site runs on itself. */
+  /** The stages of a secure delivery pipeline. */
   pipeline: {
     intro: string;
     stages: { name: string; tools: string[]; detail: string }[];
-    site: { text: string; checks: string[]; repo: string };
   };
   /** Projects with the same "category" share a filter button. */
   projects: { title: string; context: string; summary: string; tags: string[]; category: string; icon: IconName }[];

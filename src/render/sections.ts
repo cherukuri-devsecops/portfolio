@@ -78,7 +78,7 @@ ${stats.flatMap((s) => (s.short ? [html`<div><dt>${s.value}</dt><dd>${s.short}</
 <ul class="tags" id="tags">${specialities.map((tag) => html`<li>${tag}</li>`)}</ul>
 <div class="actions">
 <a class="button primary" href="#experience">View experience ${icon('arrow')}</a>
-${resume ? html`<a class="button" href="${resume}" download>Download resume</a>` : ''}
+${resume ? html`<a class="button" href="${resume}" data-resume>Resume</a>` : ''}
 <a class="button" href="#contact">Get in touch</a>
 </div>
 </div>
@@ -115,7 +115,7 @@ ${chips(item.summary.split(',').map((tool) => tool.trim()))}
 </div>`)}
 </div>`);
 
-export const pipeline = ({ intro, stages, site }: Resume['pipeline']): Html =>
+export const pipeline = ({ intro, stages }: Resume['pipeline']): Html =>
   section({ id: 'pipeline', title: 'Secure pipeline.', centred: true }, html`<p class="lead">${intro}</p>
 <ol class="stages" id="stages">
 ${stages.map((s, i) => html`<li class="stage card">
@@ -123,15 +123,7 @@ ${stages.map((s, i) => html`<li class="stage card">
 ${chips(s.tools)}
 <p class="stage-detail">${s.detail}</p>
 </li>`)}
-</ol>
-<div class="card site-checks">
-<div>
-<h3>Built and checked the same way</h3>
-<p>${site.text}</p>
-${chips(site.checks)}
-</div>
-<a class="button solid" href="${site.repo}/actions" target="_blank" rel="noopener">See the pipeline runs ${icon('arrow')}</a>
-</div>`);
+</ol>`);
 
 const job = (j: Job): Html => {
   const [dates, ...place] = j.period.split(' · ');
@@ -171,7 +163,8 @@ export const projects = (items: Resume['projects']): Html => {
   const filter = (value: string, label: string, count: number): Html =>
     html`<button type="button" data-category="${value}" aria-pressed="${String(!value)}">${label} <small>${String(count)}</small></button>`;
 
-  return section({ id: 'projects', title: 'Projects.', centred: true, band: true }, html`<div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
+  return section({ id: 'projects', title: 'What I build.', centred: true, band: true }, html`<p class="lead"><strong>${String(items.length)}</strong> ${items.length === 1 ? 'area' : 'areas'} I own end to end.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
 ${filter('', 'All projects', items.length)}
 ${categories.map((c) => filter(c, c, items.filter((p) => p.category === c).length))}
 </div>
@@ -231,6 +224,40 @@ export const contact = ({ heading, blurb, email, linkedIn }: Resume['contact']):
 <button type="button" id="copy-email" data-email="${email}" hidden>Copy Email</button>
 </div>
 </div>`);
+};
+
+/** A pop-up preview of the whole resume, with the PDF to download. Shown by the "Resume" button. */
+export const resumeDialog = ({ profile, about: summary, jobs, skills, education, certifications, contact }: Resume): Html => {
+  if (!profile.resume) return html``;
+  const pdf = profile.resume;
+  return html`<dialog class="resume-dialog" id="resume-dialog" aria-labelledby="resume-title">
+<div class="rd-head">
+<div>
+<h2 id="resume-title">${profile.name}</h2>
+<p>${roleParts(profile.role)[0]} · ${profile.location}</p>
+<p><a href="mailto:${contact.email}">${contact.email}</a></p>
+</div>
+<button type="button" class="rd-close" data-close autofocus aria-label="Close resume">${icon('close')}</button>
+</div>
+<div class="rd-body">
+<h3>Professional summary</h3>
+${summary.map((text) => html`<p>${text}</p>`)}
+<h3>Experience</h3>
+${jobs.map((j) => html`<h4>${j.title}</h4>
+<p class="rd-meta">${j.organisation} · ${j.period}</p>
+<ul>${j.duties.map((d) => html`<li><strong>${d.label}:</strong> ${d.text}</li>`)}</ul>`)}
+<h3>Technical skills</h3>
+${skills.map((g) => html`<p><strong>${g.title}:</strong> ${g.items.map((i) => (typeof i === 'string' ? i : i.name)).join(', ')}</p>`)}
+<h3>Education</h3>
+<ul>${education.map((e) => html`<li><strong>${e.degree}</strong>, ${e.school} (${e.dates})</li>`)}</ul>
+<h3>Certifications</h3>
+<ul>${certifications.map((c) => html`<li><strong>${c.title}</strong>, ${c.detail}</li>`)}</ul>
+</div>
+<div class="rd-foot">
+<a class="button solid" href="${pdf}" download>Download PDF</a>
+<a class="button outline" href="${pdf}" target="_blank" rel="noopener">Open PDF</a>
+</div>
+</dialog>`;
 };
 
 /** A round button in the corner that jumps to the contact section. */

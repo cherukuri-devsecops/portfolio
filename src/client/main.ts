@@ -6,6 +6,7 @@ import { initPipeline } from './pipeline';
 import { initSearch } from './search';
 import { initTheme } from './theme';
 import { initProjects } from './projects';
+import { initResume } from './resume';
 import { initTilt } from './tilt';
 import { initTyping } from './typing';
 
@@ -16,6 +17,7 @@ initSearch();
 initTheme();
 initNav();
 initPipeline();
+initResume();
 initCopyEmail();
 initTilt();
 initProjects();
