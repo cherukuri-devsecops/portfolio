@@ -29,15 +29,15 @@ export const resume: Resume = {
     {
       icon: 'shield',
       title: 'DevSecOps',
-      summary: 'CloudBees Core CI, Jenkins, Fortify, SonarQube, Nexus IQ, Nessus, OWASP ZAP',
+      summary: 'CloudBees Core CI, Jenkins, Fortify, SonarQube, Nexus IQ, Nessus, OWASP ZAP, Snyk, Trivy, GitHub Actions',
     },
-    { icon: 'package', title: 'Artifact Management', summary: 'Sonatype Nexus Repository' },
-    { icon: 'activity', title: 'Monitoring & Observability', summary: 'New Relic, Splunk' },
+    { icon: 'package', title: 'Artifact Management', summary: 'Sonatype Nexus Repository, JFrog Artifactory' },
+    { icon: 'activity', title: 'Monitoring & Observability', summary: 'New Relic, Splunk, Datadog' },
     { icon: 'cloud', title: 'Cloud & Infrastructure', summary: 'AWS, Terraform, Ansible, AWS Migrations' },
     {
       icon: 'pipeline',
       title: 'CI/CD Automation',
-      summary: 'Jenkins Pipelines, Shared Libraries, Pipeline Templates',
+      summary: 'Jenkins Pipelines, Shared Libraries, Pipeline Templates, GitHub Actions',
     },
     { icon: 'terminal', title: 'Scripting', summary: 'Python, Groovy, Shell' },
     { icon: 'bot', title: 'Automation', summary: 'Git, GitHub RBAC, Jenkins RBAC, Jira Automation' },
@@ -195,7 +195,7 @@ export const resume: Resume = {
     {
       title: 'AWS/DevOps Engineer',
       organisation: 'CloudScape LLC · Client: Cigna',
-      period: 'Feb 2018 – Apr 2019 · Sunrise, FL',
+      period: 'May 2018 – Apr 2019 · Sunrise, FL',
       duties: [
         {
           label: 'Infrastructure as Code',
