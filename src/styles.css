@@ -42,7 +42,7 @@
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { scroll-padding-top: calc(var(--nav-height) + 16px); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
@@ -55,6 +55,19 @@ a { color: var(--accent); }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 ::selection { background: rgb(99 102 241 / .32); }
 :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: #07080f;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 svg { flex: none; width: 1em; height: 1em; }
 
@@ -99,8 +112,8 @@ nav .bar {
 .brand small {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: .62rem;
-  letter-spacing: .08em;
+  font-size: .7rem;
+  letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -143,8 +156,8 @@ nav .links a:last-child::after { display: none; }
   display: grid;
   flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -709,7 +722,7 @@ mark { padding: 0 2px; border-radius: 4px; background: var(--mark); color: var(-
   background: color-mix(in srgb, var(--accent-2) 10%, transparent);
   color: var(--accent-2);
   font-family: var(--font-mono);
-  font-size: .66rem;
+  font-size: .72rem;
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -912,7 +925,7 @@ header::before { animation: drift 16s ease-in-out infinite alternate; }
   :root { --nav-height: 60px; }
   .wrap { padding: 0 16px; }
   nav .bar { gap: 8px; padding: 0 12px; }
-  .brand .mark, .round { width: 38px; height: 38px; }
+  .brand .mark { width: 38px; height: 38px; }
   header { min-height: 0; padding: calc(var(--nav-height) + 36px) 0 48px; }
   .watermark { top: 17%; bottom: auto; font-size: 15vw; }
   .identity { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -973,7 +986,7 @@ header::before { animation: drift 16s ease-in-out infinite alternate; }
   header .tags li { display: inline; padding: 0; border: 0; background: none; color: #222; font-size: 9.5pt; }
   header .tags li + li::before { content: " | "; }
   .cursor-dot, .cursor-ring, header .photo, #projects, #contact, .sphere-box, .actions, .terminal, .watermark, .shortcut, header::before, header::after,
-  header .place::before, nav, .toolbar, .status, .hint, footer, .icon, .job summary svg,
+  header .place::before, .skip, nav, .toolbar, .status, .hint, footer, .icon, .job summary svg,
   .job summary::after, .job::before, .timeline::before { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   main.wrap { padding-bottom: 0; }

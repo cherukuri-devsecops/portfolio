@@ -29,7 +29,7 @@ export const resume: Resume = {
     {
       icon: 'shield',
       title: 'DevSecOps',
-      summary: 'CloudBees Core CI, Jenkins, Fortify, SonarQube, Nexus IQ, Nessus, OWASP ZAP, Snyk, Trivy, GitHub Actions',
+      summary: 'CloudBees Core CI, Fortify, SonarQube, Nexus IQ, Nessus, OWASP ZAP, Snyk, Trivy',
     },
     { icon: 'package', title: 'Artifact Management', summary: 'Sonatype Nexus Repository, JFrog Artifactory' },
     { icon: 'activity', title: 'Monitoring & Observability', summary: 'New Relic, Splunk, Datadog' },

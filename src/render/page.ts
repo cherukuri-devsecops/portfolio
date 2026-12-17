@@ -11,9 +11,10 @@ export function renderHead({ meta }: Resume): string {
 }
 
 export function renderBody(resume: Resume): string {
-  return html`${sections.nav(resume.profile)}
+  return html`<a class="skip" href="#main">Skip to content</a>
+${sections.nav(resume.profile)}
 ${sections.header(resume)}
-<main class="wrap">
+<main class="wrap" id="main">
 ${sections.about(resume)}
 ${sections.expertise(resume.expertise)}
 ${sections.experience(resume.jobs)}
