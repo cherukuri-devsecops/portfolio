@@ -26,6 +26,13 @@ const section = ({ id, title, centred, band }: Heading, body: Html): Html =>
 ${body}
 </section>`;
 
+/** A Gmail draft addressed to the owner, so visitors can ask for a copy of the resume. */
+const resumeRequest = (email: string): string => {
+  const subject = 'Resume request';
+  const body = 'Hello,\n\nPlease send me your resume.\n\nName:\nCompany:\nRole or opportunity:\n\nThank you';
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
+
 const initials = (name: string): string => name.split(/\s+/).map((word) => word[0]).join('');
 
 /** The first part of the role is the job title; the rest are specialities. */
@@ -47,7 +54,8 @@ ${SECTIONS.map((label) => html`<a href="#${label.toLowerCase()}">${label}</a>`)}
 </div>
 </nav>`;
 
-export const header = ({ name, role, location, intro, watermark, photo }: Resume['profile']): Html => {
+export const header = ({ profile, contact: { email } }: Resume): Html => {
+  const { name, role, location, intro, watermark, photo } = profile;
   const [title, ...specialities] = roleParts(role);
   return html`<header id="top">
 <div class="watermark" aria-hidden="true" data-word="${watermark}"></div>
@@ -67,6 +75,7 @@ ${photo ? html`<img class="photo" src="/${photo}" alt="Portrait of ${name}" widt
 <div class="actions">
 <a class="button primary" href="#experience">View experience ${icon('arrow')}</a>
 <a class="button" href="#contact">Get in touch</a>
+<a class="button" href="${resumeRequest(email)}" target="_blank" rel="noopener">Request resume</a>
 </div>
 </div>
 <div class="sphere-box" id="sphere-box" hidden>
@@ -196,6 +205,7 @@ export const contact = ({ heading, blurb, email, linkedIn }: Resume['contact']):
 <div class="contact-links">
 <a class="primary" href="${linkedIn}" target="_blank" rel="noopener">Message on LinkedIn</a>
 <a href="${gmail}" target="_blank" rel="noopener">Send Mail</a>
+<a href="${resumeRequest(email)}" target="_blank" rel="noopener">Request resume</a>
 <button type="button" id="copy-email" data-email="${email}" hidden>Copy Email</button>
 </div>
 </div>`);

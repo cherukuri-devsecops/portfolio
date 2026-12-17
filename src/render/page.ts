@@ -12,7 +12,7 @@ export function renderHead({ meta }: Resume): string {
 
 export function renderBody(resume: Resume): string {
   return html`${sections.nav(resume.profile)}
-${sections.header(resume.profile)}
+${sections.header(resume)}
 <main class="wrap">
 ${sections.about(resume)}
 ${sections.expertise(resume.expertise)}

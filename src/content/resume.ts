@@ -17,6 +17,7 @@ export const resume: Resume = {
   about: [
     'Senior Cloud/DevSecOps Engineer specializing in enterprise DevSecOps platform engineering, CI/CD automation, cloud migrations, security integrations, monitoring and infrastructure modernization.',
     'Hands-on experience with AWS account-to-account and on-premises-to-AWS migrations, infrastructure automation using Terraform and Ansible, blue-green deployments and auto scaling.',
+    'On the security side, I build scanning and policy gates into pipelines with SonarQube, Fortify, Nexus IQ and OWASP ZAP so that non-compliant code is blocked, run Nessus, manage GitHub and Jenkins role-based access, and control AWS security groups through Terraform.',
   ],
   stats: [
     { icon: 'briefcase', value: '9+', label: 'years in cloud, DevOps and Linux' },
