@@ -68,7 +68,6 @@ export const resume: Resume = {
       title: 'Sr. Cloud/DevSecOps Engineer',
       organisation: 'CloudScape LLC · Client: Accenture Federal Services (AFS/CMS)',
       period: 'Jun 2021 – Present · Winchester, VA',
-      open: true,
       duties: [
         {
           label: 'DevSecOps toolchain',
