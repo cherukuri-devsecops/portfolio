@@ -46,6 +46,22 @@ export const resume: Resume = {
       title: 'Operations',
       summary: 'Linux Administration, Patching, Platform Upgrades, Production Support, Troubleshooting',
     },
+    { icon: 'boxes', title: 'Containers & Orchestration', summary: 'Docker, OpenShift, Helm, Kubernetes (EKS), Podman' },
+    {
+      icon: 'shield',
+      title: 'Cloud Security',
+      summary: 'Least-Privilege IAM, Security Groups, Network Segmentation, Encryption',
+    },
+    {
+      icon: 'layers',
+      title: 'High Availability & Releases',
+      summary: 'Elastic Load Balancing, Auto Scaling, Multi-AZ, Blue-Green, Canary, RTO/RPO Recovery',
+    },
+    {
+      icon: 'server',
+      title: 'Linux Systems',
+      summary: 'RHEL, Ubuntu, SELinux, Nginx, iptables, LVM/RAID, LDAP/Active Directory',
+    },
   ],
   jobs: [
     {
