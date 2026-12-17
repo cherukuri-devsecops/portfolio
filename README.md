@@ -183,3 +183,17 @@ In the repository settings, **Pages → Source** must be **GitHub Actions**.
 | A custom domain does not load | The DNS record, and **Settings → Pages → Custom domain** |
 | **Copy Email** button is missing | The page must be opened over HTTPS |
 | Opening `index.html` directly shows an empty page | Use `npm run dev` or `npm run preview` |
+
+## Resume PDF
+
+The **Download resume** button serves `public/Sri-Ram-Cherukuri-Resume.pdf`. It is a saved copy of the page's print view, so it does not update by itself. After you change the resume text, create it again:
+
+```bash
+npm run build
+npx vite preview --port 4173 &
+# print the page to PDF with Chrome
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+  --print-to-pdf=public/Sri-Ram-Cherukuri-Resume.pdf http://localhost:4173/
+```
+
+Stop the preview server afterwards, then commit the new PDF.

@@ -12,6 +12,7 @@ export const resume: Resume = {
     name: 'Sri Ram Cherukuri',
     role: 'Senior Cloud/DevSecOps Engineer | Enterprise Platform Engineering | CloudBees CI | Jenkins | Sonatype Nexus & IQ | Fortify | SonarQube | AWS | Terraform',
     location: 'Winchester, VA',
+    resume: 'Sri-Ram-Cherukuri-Resume.pdf',
     intro: 'Focused on building secure, scalable, reliable enterprise DevSecOps platforms through automation, monitoring, continuous improvement and cloud engineering.',
   },
   about: [
@@ -20,9 +21,9 @@ export const resume: Resume = {
     'On the security side, I build scanning and policy gates into pipelines with SonarQube, Fortify, Nexus IQ and OWASP ZAP so that non-compliant code is blocked, run Nessus, manage GitHub and Jenkins role-based access, and control AWS security groups through Terraform.',
   ],
   stats: [
-    { icon: 'briefcase', value: '9+', label: 'years in cloud, DevOps and Linux' },
-    { icon: 'cost', value: '30%', label: 'AWS cost reduction through Lambda cleanup automation' },
-    { icon: 'transfer', value: '10', label: 'applications migrated between AWS accounts' },
+    { icon: 'briefcase', value: '9+', label: 'years in cloud, DevOps and Linux', short: 'years in cloud and DevOps' },
+    { icon: 'cost', value: '30%', label: 'AWS cost reduction through Lambda cleanup automation', short: 'AWS cost reduction' },
+    { icon: 'transfer', value: '10', label: 'applications migrated between AWS accounts', short: 'apps moved between AWS accounts' },
     { icon: 'server', value: '7→9', label: 'Red Hat migrations led, from RHEL 7 to 8 to 9' },
   ],
   expertise: [
@@ -63,6 +64,70 @@ export const resume: Resume = {
       summary: 'RHEL, Ubuntu, SELinux, Nginx, iptables, LVM/RAID, LDAP/Active Directory',
     },
   ],
+  pipeline: {
+    intro: 'Every change goes through these gates before it ships. Select a stage to see what I built there.',
+    stages: [
+      {
+        name: 'Source',
+        tools: ['GitHub', 'Git'],
+        detail: 'Moved repositories and workflows from GitHub Enterprise to GitHub Cloud, with access mapping and webhook changes, and managed GitHub role-based access.',
+      },
+      {
+        name: 'Build',
+        tools: ['Jenkins/CloudBees CI', 'Groovy', 'Shared Libraries'],
+        detail: 'Moved applications onto a single build pipeline using CloudBees templates and Jenkins shared libraries, and converted legacy freestyle jobs to Pipeline-as-Code.',
+      },
+      {
+        name: 'Code quality',
+        tools: ['SonarQube'],
+        detail: 'Configured quality profiles and gates that block code failing coverage, bug, vulnerability and code-smell thresholds.',
+      },
+      {
+        name: 'Static security',
+        tools: ['Fortify'],
+        detail: 'Added Fortify scans to the pipeline with policy gates that block non-compliant code.',
+      },
+      {
+        name: 'Dependencies',
+        tools: ['Nexus IQ'],
+        detail: 'Added Nexus IQ scans with policy gates, and managed license compliance for the artifacts the builds use.',
+      },
+      {
+        name: 'Artifacts',
+        tools: ['Sonatype Nexus Repository'],
+        detail: 'Managed repositories, access control and artifact cleanup.',
+      },
+      {
+        name: 'Dynamic security',
+        tools: ['OWASP ZAP', 'ReadyAPI', 'Nessus'],
+        detail: 'Added OWASP ZAP scans with policy gates, and installed, upgraded and ran ReadyAPI and Nessus alongside the rest of the toolchain.',
+      },
+      {
+        name: 'Deploy',
+        tools: ['Terraform', 'Ansible', 'Docker', 'OpenShift'],
+        detail: 'Blue-green and canary releases for zero-downtime deploys, Docker and OpenShift deployments with Helm, Terraform modules for the infrastructure, and Packer/Ansible golden AMIs.',
+      },
+      {
+        name: 'Monitor',
+        tools: ['Splunk', 'New Relic', 'CloudWatch'],
+        detail: 'Ran Splunk and New Relic monitoring for the platform, with quarterly tool upgrades and production support.',
+      },
+    ],
+    site: {
+      text: 'This site is built the same way. Every change is scanned before it is published, and the workflows are public.',
+      checks: [
+        'Secret scan (Gitleaks)',
+        'Dependency audit (npm)',
+        'Workflow scan (zizmor)',
+        'Code scan (CodeQL)',
+        'Dependency review',
+        'OWASP ZAP baseline',
+        'Dependabot updates',
+        'Actions pinned to commits',
+      ],
+      repo: 'https://github.com/cherukuri-devsecops/portfolio',
+    },
+  },
   jobs: [
     {
       title: 'Sr. Cloud/DevSecOps Engineer',

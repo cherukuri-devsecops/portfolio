@@ -17,6 +17,7 @@ ${sections.header(resume)}
 <main class="wrap" id="main">
 ${sections.about(resume)}
 ${sections.expertise(resume.expertise)}
+${sections.pipeline(resume.pipeline)}
 ${sections.experience(resume.jobs)}
 ${sections.projects(resume.projects)}
 ${sections.skills(resume.skills)}

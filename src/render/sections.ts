@@ -3,7 +3,7 @@ import type { Job, Resume, Skill } from '../content/types.ts';
 import { html, type Html } from './html.ts';
 import { icon, type IconName } from './icons.ts';
 
-const SECTIONS = ['About', 'Expertise', 'Experience', 'Projects', 'Skills', 'Certifications', 'Contact'];
+const SECTIONS = ['About', 'Expertise', 'Pipeline', 'Experience', 'Projects', 'Skills', 'Certifications', 'Contact'];
 
 const chips = (items: string[], extraClass = ''): Html =>
   html`<ul class="chips${extraClass}">${items.map((item) => html`<li>${item}</li>`)}</ul>`;
@@ -54,8 +54,8 @@ ${SECTIONS.map((label) => html`<a href="#${label.toLowerCase()}">${label}</a>`)}
 </div>
 </nav>`;
 
-export const header = ({ profile, contact: { email } }: Resume): Html => {
-  const { name, role, location, intro, watermark, photo } = profile;
+export const header = ({ profile, stats, contact: { email, linkedIn } }: Resume): Html => {
+  const { name, role, location, intro, watermark, photo, resume } = profile;
   const [title, ...specialities] = roleParts(role);
   return html`<header id="top">
 <div class="watermark" aria-hidden="true" data-word="${watermark}"></div>
@@ -70,12 +70,16 @@ ${photo ? html`<img class="photo" src="/${photo}" alt="Portrait of ${name}" widt
 </div>
 </div>
 <p class="intro">${intro}</p>
+<p class="print-contact">${email} · ${linkedIn}</p>
+<dl class="highlights">
+${stats.flatMap((s) => (s.short ? [html`<div><dt>${s.value}</dt><dd>${s.short}</dd></div>`] : []))}
+</dl>
 <div class="terminal" id="terminal" aria-hidden="true" hidden><span class="prompt">&gt;</span><span id="typed"></span><span class="caret"></span></div>
 <ul class="tags" id="tags">${specialities.map((tag) => html`<li>${tag}</li>`)}</ul>
 <div class="actions">
 <a class="button primary" href="#experience">View experience ${icon('arrow')}</a>
+${resume ? html`<a class="button" href="${resume}" download>Download resume</a>` : ''}
 <a class="button" href="#contact">Get in touch</a>
-<a class="button" href="${resumeRequest(email)}" target="_blank" rel="noopener">Request resume</a>
 </div>
 </div>
 <div class="sphere-box" id="sphere-box" hidden>
@@ -109,6 +113,24 @@ ${tile(item.icon)}
 <h3>${item.title}</h3>
 ${chips(item.summary.split(',').map((tool) => tool.trim()))}
 </div>`)}
+</div>`);
+
+export const pipeline = ({ intro, stages, site }: Resume['pipeline']): Html =>
+  section({ id: 'pipeline', title: 'Secure pipeline.', centred: true }, html`<p class="lead">${intro}</p>
+<ol class="stages" id="stages">
+${stages.map((s, i) => html`<li class="stage card">
+<button type="button" class="stage-head" aria-expanded="true"><span class="num">${String(i + 1)}</span><h3>${s.name}</h3></button>
+${chips(s.tools)}
+<p class="stage-detail">${s.detail}</p>
+</li>`)}
+</ol>
+<div class="card site-checks">
+<div>
+<h3>Built and checked the same way</h3>
+<p>${site.text}</p>
+${chips(site.checks)}
+</div>
+<a class="button solid" href="${site.repo}/actions" target="_blank" rel="noopener">See the pipeline runs ${icon('arrow')}</a>
 </div>`);
 
 const job = (j: Job): Html => {
