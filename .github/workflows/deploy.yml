@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy (GitHub Pages + AWS Amplify)
 
 on:
   # Runs on pushes targeting the default branch
@@ -66,6 +66,54 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Second target: AWS Amplify Hosting (manual-deploy app). Skipped until AMPLIFY_APP_ID is set.
+  amplify:
+    name: Deploy to AWS Amplify
+    needs: security
+    if: vars.AMPLIFY_APP_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets the job swap its GitHub token for AWS credentials (OIDC)
+    env:
+      APP_ID: ${{ vars.AMPLIFY_APP_ID }}
+      BRANCH: ${{ vars.AMPLIFY_BRANCH || 'main' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Type-check and build
+        run: npm run build
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Upload to Amplify
+        run: |
+          (cd dist && zip -qr ../site.zip .)
+          read -r JOB URL < <(aws amplify create-deployment --app-id "$APP_ID" --branch-name "$BRANCH" \
+            --query '[jobId,zipUploadUrl]' --output text)
+          curl -fsS -X PUT -H 'Content-Type: application/zip' --data-binary @site.zip "$URL"
+          aws amplify start-deployment --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB"
+          for _ in $(seq 30); do
+            S=$(aws amplify get-job --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB" \
+              --query 'job.summary.status' --output text)
+            echo "Amplify job $JOB: $S"
+            [ "$S" = SUCCEED ] && exit 0
+            [ "$S" = FAILED ] || [ "$S" = CANCELLED ] && exit 1
+            sleep 10
+          done
+          exit 1
 
   # Passive scan of the published site. It reports findings without failing the run.
   dast:
